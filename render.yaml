@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: kerala-multiplayer-roleplay
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: kmrp-database
+          property: connectionString
+      - key: ADMIN_USER
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: NODE_ENV
+        value: production
+
+databases:
+  - name: kmrp-database
+    plan: basic-256mb
